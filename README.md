@@ -1,9 +1,11 @@
-# ChessGame
+# Juego de Ajedrez en Angular 
 
-The chess application consists of two modes: playing against a friend in the same browser and playing against the computer, which utilizes the Stockfish REST API from https://stockfish.online/
+Este proyecto se generó con [Angular CLI](https://github.com/angular/angular-cli) versión 14.1.3.
 
-Images for pieces used from Lichess official repo: https://github.com/lichess-org
+## Servidor de desarrollo
 
-Live version: https://awsomecstutorials.github.io/chess-game/
+Ejecute `npx ng serve` para un servidor de desarrollo. Vaya a `http://localhost:4200/`. La aplicación se recargará automáticamente si modifica alguno de los archivos fuente.
 
-Tutorial can be found on FreeCodeCamp youtube channel: https://youtu.be/fJIsqZmQVZQ
+<img width="1354" height="927" alt="image" src="https://github.com/user-attachments/assets/1b67c63a-d9e6-4b5a-89f0-5ea4789ae7fd" />
+<img width="521" height="620" alt="image" src="https://github.com/user-attachments/assets/4555a842-4edb-4104-ac13-bcdbd552a4d0" />
+<img width="532" height="733" alt="image" src="https://github.com/user-attachments/assets/b3a0da98-36fc-4e3d-9336-76d0927f7fc5" />
