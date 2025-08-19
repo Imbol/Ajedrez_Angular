@@ -1,0 +1,46 @@
+<!-- Contenedor principal del tablero -->
+<div class="chess-board" [ngClass]="{'rotated': flipMode}">
+    <!-- Bucle externo: recorre las filas del tablero -->
+    <div *ngFor="let row of chessBoardView; let x = index" class="row">
+        <!-- Bucle interno: recorre las columnas de cada fila -->
+        <div *ngFor="let piece of row; let y = index" class="square" [ngClass]="{'dark': isSquareDark(x, y),
+            'light':!isSquareDark(x, y),
+            'selected-square': isSquareSelected(x, y),
+            'last-move': isSquareLastMove(x, y),
+            'king-in-check': isSquareChecked(x, y),
+            'promotion-square': isSquarePromotionSquare(x, y)
+        }
+            " (click)="move(x, y)"> <!-- Maneja el evento de clic en la casilla -->
+
+            <!-- Indica si la casilla es segura para la pieza seleccionada -->
+            <div [ngClass]="{'safe-square': isSquareSafeForSelectedPiece(x, y)}"></div>
+
+            <!-- Muestra la imagen de la pieza si existe en la casilla -->
+            <img *ngIf="piece" [src]="pieceImagePaths[piece]" [alt]="piece" class="piece"
+                [ngClass]="{'rotated': flipMode}">
+        </div>
+    </div>
+</div>
+
+<button (click)="flipBoard()">Flip</button> <!-- Botón para rotar el tablero -->
+
+<!-- Mensaje fin de partida -->
+<h2 *ngIf="gameOverMessage" class="game-over-message">
+    {{gameOverMessage}}
+</h2>
+
+<!-- Diálogo de promoción de peón -->
+<div *ngIf="isPromotionActive" class="promotion-dialog">
+    <!-- Opciones de piezas para promocionar -->
+    <img *ngFor="let piece of promotionPieces()" [src]="pieceImagePaths[piece]" (click)="promotePiece(piece)">
+
+    <!-- Botón para cerrar el diálogo -->
+    <span class="close-promotion-dialog" (click)="closePawnPromotionDialog()">
+        &times;
+    </span>
+</div>
+
+<!-- Componente de lista de movimientos -->
+<app-move-list [moveList]="moveList" [gameHistoryPointer]="gameHistoryPointer" [gameHistoryLength]="gameHistory.length"
+    (showPreviousPositionEvent)="showPreviousPosition($event)">
+</app-move-list>
